@@ -1,4 +1,9 @@
+using Microsoft.EntityFrameworkCore;
+using SensorHub.Infrastructure.Persistence;
+
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<AppDbContext>(options =>
+options.UseNpgsql(builder.Configuration.GetConnectionString("Database")));
 
 // Add services to the container.
 
