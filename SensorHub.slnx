@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SensorHub.Api/SensorHub.Api.csproj" />
+    <Project Path="src/SensorHub.Application/SensorHub.Application.csproj" />
+    <Project Path="src/SensorHub.Domain/SensorHub.Domain.csproj" />
+    <Project Path="src/SensorHub.Infrastructure/SensorHub.Infrastructure.csproj" />
+  </Folder>
+</Solution>
