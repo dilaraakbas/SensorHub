@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Mvc;
 using SensorHub.Application.Users;
@@ -31,13 +32,24 @@ public class AuthController : ControllerBase
     {
         try
         {
-            var user = await _authService.LoginAsync(request.Email, request.Password);
-            return Ok(new { user.Id, user.Email, user.Role});
+            var token = await _authService.LoginAsync(request.Email, request.Password);
+            return Ok(new { token });
         }
         catch(InvalidOperationException ex)
         {
             return Unauthorized(ex.Message);
         }
+    }
+    [Authorize]
+    [HttpGet("me")]
+    public IActionResult Me()
+    {
+        return Ok(new
+        {
+            Id = User.FindFirst("sub")?.Value,
+            Email = User.FindFirst("email")?.Value,
+            Role = User.FindFirst("role")?.Value,
+        });
     }
 }
 public record RegisterRequest(string Email, string Password);

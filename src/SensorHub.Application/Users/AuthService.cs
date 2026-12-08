@@ -7,10 +7,12 @@ public class AuthService
 {
     private readonly IUserRepository _users;
     private readonly IPasswordHasher _password;
-    public AuthService(IUserRepository users, IPasswordHasher password)
+    private readonly ITokenService _tokenService;
+    public AuthService(IUserRepository users, IPasswordHasher password, ITokenService tokenService)
     {
         _users = users;
         _password = password;
+        _tokenService = tokenService;
     }
     public async Task RegisterAsync(string email, string password)
     {
@@ -22,7 +24,7 @@ public class AuthService
         var user = new User(email, hash, "User");
         await _users.AddAsync(user);
     }
-    public async Task<User> LoginAsync(string email, string password)
+    public async Task<string> LoginAsync(string email, string password)
     {
         var user = await _users.GetByEmailAsync(email);
         if(user is null)
@@ -33,6 +35,7 @@ public class AuthService
         {
             throw new InvalidOperationException("Invalid email or password. Try again.");
         }
-        return user;
+
+        return _tokenService.CreateToken(user);
     }
 }
