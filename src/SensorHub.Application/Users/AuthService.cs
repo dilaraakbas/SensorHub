@@ -1,4 +1,3 @@
-using System.Data;
 using SensorHub.Application.Security;
 using SensorHub.Domain.Users;
 
@@ -22,5 +21,18 @@ public class AuthService
         var hash = _password.Hash(password);
         var user = new User(email, hash, "User");
         await _users.AddAsync(user);
+    }
+    public async Task<User> LoginAsync(string email, string password)
+    {
+        var user = await _users.GetByEmailAsync(email);
+        if(user is null)
+        {
+            throw new InvalidOperationException("Invalid email or password. Try again.");
+        }
+        if(!_password.Verify(password, user.PasswordHash))
+        {
+            throw new InvalidOperationException("Invalid email or password. Try again.");
+        }
+        return user;
     }
 }
