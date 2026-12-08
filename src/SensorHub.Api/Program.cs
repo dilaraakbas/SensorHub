@@ -5,11 +5,14 @@ using SensorHub.Infrastructure.Persistence;
 using SensorHub.Infrastructure.Persistence.Repositories;
 using SensorHub.Application.Security;
 using SensorHub.Infrastructure.Security;
+
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options =>
 options.UseNpgsql(builder.Configuration.GetConnectionString("Database")));
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddSingleton<IPasswordHasher, PasswordHasher>();
+builder.Services.AddScoped<AuthService>();
 
 // Add services to the container.
 
