@@ -5,4 +5,7 @@
     <Project Path="src/SensorHub.Domain/SensorHub.Domain.csproj" />
     <Project Path="src/SensorHub.Infrastructure/SensorHub.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SensorHub.UnitTests/SensorHub.UnitTests.csproj" />
+  </Folder>
 </Solution>
